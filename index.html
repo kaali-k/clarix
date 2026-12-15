@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clarix — Local-First Windows Security, Hygiene & System Guard</title>
+    <meta
+      name="description"
+      content="Lightweight, 100% local-first Windows 10/11 security guard, smart task controller, SMART storage sentinel, USB stability guard, and real-time internet & screen analytics."
+    />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --surface-2: #f4f4f5;
+        --border: rgba(24, 24, 27, 0.1);
+        --text: #18181b;
+        --muted: #52525b;
+        --accent: #10b981;
+        --btn-bg: #18181b;
+        --btn-text: #ffffff;
+      }
+      html.dark {
+        --bg: #09090b;
+        --surface: #111113;
+        --surface-2: #18181b;
+        --border: rgba(255, 255, 255, 0.08);
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #10b981;
+        --btn-bg: #f4f4f5;
+        --btn-text: #09090b;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      header {
+        position: sticky; top: 0; z-index: 20;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+      }
+      .nav {
+        height: 64px; display: flex; align-items: center; justify-content: space-between;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; }
+      .logo-box {
+        width: 30px; height: 30px; border-radius: 8px;
+        background: #101013; color: #ffffff; border: 1px solid rgba(255,255,255,0.16);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .badge {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px; padding: 2px 7px; border-radius: 5px;
+        border: 1px solid var(--border); color: var(--muted);
+      }
+      .nav-actions { display: flex; align-items: center; gap: 10px; }
+      .btn-ghost {
+        padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+        background: var(--surface); font-size: 13px; cursor: pointer; color: var(--text);
+      }
+      .btn-primary {
+        padding: 9px 16px; border-radius: 8px; background: var(--btn-bg); color: var(--btn-text);
+        font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+      }
+      .hero { padding: 72px 0 48px; text-align: center; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+        background: var(--surface); font-size: 12px; color: var(--muted); margin-bottom: 20px;
+      }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+      h1 {
+        font-size: clamp(32px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em;
+        line-height: 1.1; max-width: 780px; margin: 0 auto 18px;
+      }
+      .sub {
+        font-size: 16px; color: var(--muted); max-width: 620px; margin: 0 auto 28px;
+      }
+      .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+      .meta { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+      .grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px; margin: 48px 0;
+      }
+      .card {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 12px; padding: 20px;
+      }
+      .card h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+      .card p { font-size: 13px; color: var(--muted); }
+      .trust {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 14px; padding: 28px; margin: 40px 0;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+      }
+      .trust-item strong { display: block; font-size: 14px; margin-bottom: 4px; }
+      .trust-item span { font-size: 13px; color: var(--muted); }
+      footer {
+        border-top: 1px solid var(--border); padding: 28px 0; margin-top: 40px;
+        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+        font-size: 12.5px; color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <div class="logo-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M17.2 6.8A7.2 7.2 0 1 0 17.2 17.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M12.2 12L17.6 6.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="2.1" fill="currentColor"/>
+            </svg>
+          </div>
+          <span>Clarix</span>
+          <span class="badge">v0.5</span>
+        </div>
+        <div class="nav-actions">
+          <button class="btn-ghost" onclick="document.documentElement.classList.toggle('dark')">Theme</button>
+          <a class="btn-primary" href="#download">Download for Windows</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="pill"><span class="dot"></span> 100% Local-First · Windows 10 &amp; 11 (x64)</div>
+        <h1>Know everything running on your PC. Stay in complete control.</h1>
+        <p class="sub">
+          Clarix combines an Ask-First security guard, adaptive task &amp; service controller, SMART disk sentinel,
+          USB stability guard, deep hygiene cleaner, and real internet &amp; screen analytics — with zero cloud tracking.
+        </p>
+        <div class="cta-row" id="download">
+          <a class="btn-primary" href="https://github.com/kaali-k/clarix/releases/latest">
+            Download Latest Release
+          </a>
+          <a class="btn-ghost" href="#modules">Explore Modules</a>
+        </div>
+        <div class="meta">Freeware · Encrypted SQLCipher AES-256 Vault · Zero Ads</div>
+      </section>
+
+      <section id="modules" class="grid">
+        <div class="card">
+          <h3>Security Guard</h3>
+          <p>Live outbound connection monitor with reverse-DNS host lookup, Trust/Block firewall controls, StartupApproved control, and Ask-First protection.</p>
+        </div>
+        <div class="card">
+          <h3>Task &amp; Service Controller</h3>
+          <p>Detects idle background apps and hidden proxy/bandwidth-sharer services (like BrightData or UrbanVPN) with Pause, On-Demand, and Disable.</p>
+        </div>
+        <div class="card">
+          <h3>Internet &amp; Screen Analytics</h3>
+          <p>Real ETW per-app download/upload tracking (local LAN excluded), monthly data cap alerts, and smart active vs away screen time.</p>
+        </div>
+        <div class="card">
+          <h3>Storage Sentinel</h3>
+          <p>Direct NVMe &amp; ATA SMART health %, temperature, TBW written, estimated remaining SSD life, and dirty-bit checks.</p>
+        </div>
+        <div class="card">
+          <h3>USB &amp; Devices Guard</h3>
+          <p>Prevents Windows USB Selective Suspend from freezing external keyboards/mice, plus Safe Eject for plugged-in USB flash drives.</p>
+        </div>
+        <div class="card">
+          <h3>System Hygiene</h3>
+          <p>Safely cleans temp files, browser caches, orphaned app leftovers, game saves, and exact SHA-256 duplicate downloads.</p>
+        </div>
+        <div class="card">
+          <h3>PC Specs &amp; Battery</h3>
+          <p>Full CPU, RAM slot breakdown, GPU, BIOS, TPM 2.0, Secure Boot, Storage partitions, and laptop Battery Wear Health with 1-click Copy.</p>
+        </div>
+        <div class="card">
+          <h3>Offline Crash Vault</h3>
+          <p>Every unexpected error stays 100% on your machine in an offline crash log you can inspect or copy anytime.</p>
+        </div>
+      </section>
+
+      <section class="trust">
+        <div class="trust-item">
+          <strong>Zero Cloud Telemetry</strong>
+          <span>Your apps, browsing, and hardware metrics never leave your PC.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Ask-First Policy</strong>
+          <span>Clarix never kills, blocks, or deletes files without your explicit consent.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Lightweight Architecture</strong>
+          <span>Built on .NET 8 + WebView2 with ~100 MB service footprint and instant startup.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <span>Clarix — Built for Windows 10 &amp; 11</span>
+      <span>100% Local-First · Closed-Source Freeware</span>
+    </footer>
+  </body>
+</html>
