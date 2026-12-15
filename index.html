@@ -3,204 +3,1179 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clarix — Local-First Windows Security, Hygiene & System Guard</title>
+    <title>Clarix — Local-First Windows Security, Hygiene &amp; System Guard</title>
     <meta
       name="description"
-      content="Lightweight, 100% local-first Windows 10/11 security guard, smart task controller, SMART storage sentinel, USB stability guard, and real-time internet & screen analytics."
+      content="Clarix is a lightweight, 100% local-first Windows 10/11 guard: real-time security score, smart idle-RAM &amp; process controller, SMART drive sentinel, USB protection, and private internet &amp; screen analytics."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='0.75' y='0.75' width='30.5' height='30.5' rx='7.25' fill='none' stroke='%23ffffff' stroke-opacity='0.18'/%3E%3Cpath d='M21.4 10.6A7.6 7.6 0 1 0 21.4 21.4' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M16.2 16L21.8 10.4' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23ffffff'/%3E%3C/svg%3E"
     />
     <style>
       :root {
         --bg: #fafafa;
+        --bg-elevated: #ffffff;
         --surface: #ffffff;
         --surface-2: #f4f4f5;
+        --surface-3: #e4e4e7;
         --border: rgba(24, 24, 27, 0.1);
+        --border-strong: rgba(24, 24, 27, 0.18);
         --text: #18181b;
-        --muted: #52525b;
+        --text-soft: #3f3f46;
+        --muted: #71717a;
         --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.12);
+        --amber: #f59e0b;
+        --amber-soft: rgba(245, 158, 11, 0.14);
+        --red: #ef4444;
+        --red-soft: rgba(239, 68, 68, 0.14);
         --btn-bg: #18181b;
-        --btn-text: #ffffff;
+        --btn-text: #fafafa;
+        --logo-bg: #101013;
+        --logo-fg: #ffffff;
+        --shadow-window: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 0 0 1px rgba(24, 24, 27, 0.08);
       }
+
       html.dark {
         --bg: #09090b;
+        --bg-elevated: #0c0c0f;
         --surface: #111113;
         --surface-2: #18181b;
+        --surface-3: #27272a;
         --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
         --text: #f4f4f5;
+        --text-soft: #d4d4d8;
         --muted: #a1a1aa;
         --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.12);
+        --amber: #f59e0b;
+        --amber-soft: rgba(245, 158, 11, 0.14);
+        --red: #ef4444;
+        --red-soft: rgba(239, 68, 68, 0.14);
         --btn-bg: #f4f4f5;
         --btn-text: #09090b;
+        --logo-bg: #18181b;
+        --logo-fg: #ffffff;
+        --shadow-window: 0 32px 80px -16px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08);
       }
+
       * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
       body {
         font-family: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
         background: var(--bg);
         color: var(--text);
-        line-height: 1.6;
+        line-height: 1.55;
+        font-size: 14px;
         -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
       }
       a { color: inherit; text-decoration: none; }
-      .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      button { font-family: inherit; }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .tabular { font-variant-numeric: tabular-nums; }
+
+      .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+      /* Subtle architectural grid background in hero */
+      .hero-backdrop {
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-backdrop::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, var(--border) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(ellipse 75% 55% at 50% 15%, #000 35%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 15%, #000 35%, transparent 100%);
+        pointer-events: none;
+        opacity: 0.6;
+      }
+
+      /* Header */
       header {
-        position: sticky; top: 0; z-index: 20;
+        position: sticky;
+        top: 0;
+        z-index: 40;
         border-bottom: 1px solid var(--border);
-        background: var(--bg);
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
       }
       .nav {
-        height: 64px; display: flex; align-items: center; justify-content: space-between;
+        height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
       }
-      .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: -0.02em;
+      }
       .logo-box {
-        width: 30px; height: 30px; border-radius: 8px;
-        background: #101013; color: #ffffff; border: 1px solid rgba(255,255,255,0.16);
-        display: flex; align-items: center; justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--logo-bg);
+        color: var(--logo-fg);
+        border: 1px solid var(--border-strong);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
       }
-      .badge {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11px; padding: 2px 7px; border-radius: 5px;
-        border: 1px solid var(--border); color: var(--muted);
+      .ver-pill {
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-weight: 500;
       }
-      .nav-actions { display: flex; align-items: center; gap: 10px; }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .nav-links a:hover { color: var(--text); }
+      .nav-actions { display: flex; align-items: center; gap: 8px; }
+
       .btn-ghost {
-        padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
-        background: var(--surface); font-size: 13px; cursor: pointer; color: var(--text);
+        height: 34px;
+        padding: 0 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: border-color 0.15s, background 0.15s;
       }
+      .btn-ghost:hover { border-color: var(--border-strong); background: var(--surface-2); }
+
       .btn-primary {
-        padding: 9px 16px; border-radius: 8px; background: var(--btn-bg); color: var(--btn-text);
-        font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 8px;
+        background: var(--btn-bg);
+        color: var(--btn-text);
+        font-size: 12.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid transparent;
+        transition: opacity 0.15s, transform 0.15s;
       }
-      .hero { padding: 72px 0 48px; text-align: center; }
-      .pill {
-        display: inline-flex; align-items: center; gap: 8px;
-        padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
-        background: var(--surface); font-size: 12px; color: var(--muted); margin-bottom: 20px;
+      .btn-primary:hover { opacity: 0.9; }
+      .btn-lg {
+        height: 42px;
+        padding: 0 20px;
+        font-size: 13.5px;
+        border-radius: 9px;
       }
-      .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        padding: 64px 0 36px;
+        text-align: center;
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-size: 12px;
+        color: var(--text-soft);
+        margin-bottom: 22px;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
       h1 {
-        font-size: clamp(32px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em;
-        line-height: 1.1; max-width: 780px; margin: 0 auto 18px;
+        font-size: clamp(34px, 5.2vw, 56px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.07;
+        max-width: 820px;
+        margin: 0 auto 18px;
       }
-      .sub {
-        font-size: 16px; color: var(--muted); max-width: 620px; margin: 0 auto 28px;
+      .hero-sub {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 630px;
+        margin: 0 auto 28px;
+        line-height: 1.6;
       }
-      .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-      .meta { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
-      .grid {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 14px; margin: 48px 0;
+      .cta-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
       }
-      .card {
-        background: var(--surface); border: 1px solid var(--border);
-        border-radius: 12px; padding: 20px;
+      .hero-meta {
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
       }
-      .card h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
-      .card p { font-size: 13px; color: var(--muted); }
-      .trust {
-        background: var(--surface); border: 1px solid var(--border);
-        border-radius: 14px; padding: 28px; margin: 40px 0;
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+
+      /* Interactive App Window Mockup (exact Clarix Desktop feel) */
+      .app-showcase {
+        position: relative;
+        margin: 34px auto 72px;
       }
-      .trust-item strong { display: block; font-size: 14px; margin-bottom: 4px; }
-      .trust-item span { font-size: 13px; color: var(--muted); }
+      .app-window {
+        background: var(--bg);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: var(--shadow-window);
+        text-align: left;
+      }
+      .win-titlebar {
+        height: 36px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .win-title-left { display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: 500; }
+      .win-controls { display: flex; align-items: center; gap: 14px; font-size: 11px; opacity: 0.7; }
+      .win-body {
+        display: grid;
+        grid-template-columns: 215px 1fr;
+        min-height: 430px;
+      }
+      .win-sidebar {
+        border-right: 1px solid var(--border);
+        background: var(--surface);
+        padding: 12px 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .sb-brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 6px 12px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 10px;
+      }
+      .sb-brand-l { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
+      .sb-section {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        padding: 2px 8px 6px;
+        text-transform: uppercase;
+      }
+      .sb-nav { display: flex; flex-direction: column; gap: 2px; }
+      .sb-item {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 7px 9px;
+        border-radius: 7px;
+        font-size: 12.5px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: background 0.12s, color 0.12s;
+      }
+      .sb-item:hover { background: var(--surface-2); color: var(--text); }
+      .sb-item.active {
+        background: var(--btn-bg);
+        color: var(--btn-text);
+      }
+      .sb-item-l { display: flex; align-items: center; gap: 8px; }
+      .sb-badge {
+        font-size: 10px;
+        padding: 1px 6px;
+        border-radius: 5px;
+        background: var(--amber-soft);
+        color: var(--amber);
+        font-weight: 600;
+      }
+      .sb-item.active .sb-badge {
+        background: rgba(128, 128, 128, 0.25);
+        color: inherit;
+      }
+      .sb-footer {
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+        color: var(--muted);
+        padding-left: 6px;
+        padding-right: 6px;
+      }
+      .sb-guard { display: flex; align-items: center; gap: 6px; color: var(--text-soft); font-weight: 500; }
+      .sb-guard i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+      .win-main {
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+      }
+      .win-topbar {
+        height: 46px;
+        padding: 0 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .win-topbar-l { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+      .win-topbar-l strong { font-weight: 600; }
+      .win-topbar-meta { font-size: 11.5px; color: var(--muted); }
+      .win-topbar-r { display: flex; align-items: center; gap: 6px; }
+      .chip {
+        font-size: 11px;
+        padding: 4px 9px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-soft);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .chip-emerald { color: var(--accent); border-color: rgba(16, 185, 129, 0.28); background: var(--accent-soft); }
+
+      .win-content { padding: 16px 18px; flex: 1; }
+      .kpi-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .kpi-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 14px;
+      }
+      .kpi-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 10.5px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 8px;
+      }
+      .kpi-val { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+      .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+      .amber { color: var(--amber); }
+      .emerald { color: var(--accent); }
+      .red { color: var(--red); }
+
+      .status-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .mini-stat {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .mini-stat span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+      .mini-stat strong { font-size: 12.5px; font-weight: 600; }
+      .s-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+      .panel-grid {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 10px;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 14px;
+      }
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .panel-head span { font-size: 11px; color: var(--muted); font-weight: 500; }
+      .proc-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 0;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+      }
+      .proc-row:first-of-type { border-top: 0; padding-top: 2px; }
+      .proc-name { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+      .proc-tag {
+        font-size: 10px;
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+      .proc-right { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11.5px; }
+      .mini-btn {
+        font-size: 10.5px;
+        padding: 2px 7px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text-soft);
+      }
+      .mini-btn-danger { color: var(--red); border-color: rgba(239, 68, 68, 0.25); background: var(--red-soft); }
+
+      /* Preview Tab Panels */
+      .preview-pane { display: none; }
+      .preview-pane.active { display: block; animation: fadeIn 0.18s ease-out; }
+      @keyframes fadeIn { from { opacity: 0.4; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+
+      /* Section Headers */
+      .sec-head {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto 36px;
+      }
+      .sec-kicker {
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .sec-head h2 {
+        font-size: clamp(24px, 3.4vw, 34px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 10px;
+      }
+      .sec-head p { color: var(--muted); font-size: 15px; }
+
+      /* Modules Grid */
+      .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 76px;
+      }
+      .mod-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        transition: border-color 0.15s, transform 0.15s;
+      }
+      .mod-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+      .mod-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+        color: var(--text);
+      }
+      .mod-card h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+      .mod-card p { font-size: 12.8px; color: var(--muted); line-height: 1.55; }
+
+      /* Architecture / Trust Vault */
+      .vault-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 36px;
+        margin-bottom: 72px;
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        gap: 32px;
+        align-items: center;
+      }
+      .vault-left h2 {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin-bottom: 10px;
+      }
+      .vault-left p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+      .vault-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .vault-item {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 16px;
+      }
+      .vault-item strong { display: block; font-size: 13.5px; margin-bottom: 4px; }
+      .vault-item span { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* Download CTA Banner */
+      .cta-banner {
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 16px;
+        padding: 40px 32px;
+        text-align: center;
+        margin-bottom: 56px;
+      }
+      .cta-banner h2 {
+        font-size: clamp(22px, 3vw, 30px);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin-bottom: 10px;
+      }
+      .cta-banner p {
+        color: var(--muted);
+        max-width: 540px;
+        margin: 0 auto 22px;
+        font-size: 14.5px;
+      }
+
+      /* Footer */
       footer {
-        border-top: 1px solid var(--border); padding: 28px 0; margin-top: 40px;
-        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-        font-size: 12.5px; color: var(--muted);
+        border-top: 1px solid var(--border);
+        padding: 26px 0 36px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .footer-l { display: flex; align-items: center; gap: 10px; }
+      .footer-r { display: flex; align-items: center; gap: 18px; }
+      .footer-r a:hover { color: var(--text); }
+
+      @media (max-width: 960px) {
+        .modules-grid { grid-template-columns: repeat(2, 1fr); }
+        .vault-box { grid-template-columns: 1fr; }
+        .win-body { grid-template-columns: 1fr; }
+        .win-sidebar { display: none; }
+        .panel-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px) {
+        .nav-links { display: none; }
+        .modules-grid, .vault-grid, .kpi-row, .status-row { grid-template-columns: 1fr; }
+        .hero { padding-top: 44px; }
+        .vault-box { padding: 24px; }
       }
     </style>
   </head>
   <body>
     <header>
       <div class="container nav">
-        <div class="brand">
-          <div class="logo-box">
+        <a href="#" class="brand">
+          <div class="logo-box" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M17.2 6.8A7.2 7.2 0 1 0 17.2 17.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M12.2 12L17.6 6.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-              <circle cx="12" cy="12" r="2.1" fill="currentColor"/>
+              <path d="M17.2 6.8A7.2 7.2 0 1 0 17.2 17.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M12.2 12L17.6 6.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+              <circle cx="12" cy="12" r="2.1" fill="currentColor" />
             </svg>
           </div>
           <span>Clarix</span>
-          <span class="badge">v0.5</span>
-        </div>
+          <span class="ver-pill mono">v0.5</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#preview">Live Preview</a>
+          <a href="#modules">Modules</a>
+          <a href="#security">Privacy Vault</a>
+          <a href="#download">Download</a>
+        </nav>
+
         <div class="nav-actions">
-          <button class="btn-ghost" onclick="document.documentElement.classList.toggle('dark')">Theme</button>
-          <a class="btn-primary" href="#download">Download for Windows</a>
+          <button id="themeToggle" class="btn-ghost" type="button" aria-label="Toggle Light/Dark Theme">
+            <span id="themeIcon">☀</span>
+            <span id="themeLabel">Light</span>
+          </button>
+          <a class="btn-primary" href="https://github.com/kaali-k/clarix/releases/latest">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download
+          </a>
         </div>
       </div>
     </header>
 
-    <main class="container">
-      <section class="hero">
-        <div class="pill"><span class="dot"></span> 100% Local-First · Windows 10 &amp; 11 (x64)</div>
-        <h1>Know everything running on your PC. Stay in complete control.</h1>
-        <p class="sub">
-          Clarix combines an Ask-First security guard, adaptive task &amp; service controller, SMART disk sentinel,
-          USB stability guard, deep hygiene cleaner, and real internet &amp; screen analytics — with zero cloud tracking.
+    <div class="hero-backdrop">
+      <section class="container hero">
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>Guard Active · 100% Local-First · Zero Telemetry</span>
+        </div>
+
+        <h1>See everything on your PC.<br />Control it without the bloat.</h1>
+
+        <p class="hero-sub">
+          Clarix is a lightweight Windows 10/11 system guard that tracks real internet usage,
+          reclaims idle RAM, monitors SSD health, blocks silent background data-draining services,
+          and audits startup security — all stored locally in an encrypted SQLCipher vault.
         </p>
-        <div class="cta-row" id="download">
-          <a class="btn-primary" href="https://github.com/kaali-k/clarix/releases/latest">
-            Download Latest Release
+
+        <div class="cta-row">
+          <a class="btn-primary btn-lg" href="https://github.com/kaali-k/clarix/releases/latest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download Clarix for Windows
           </a>
-          <a class="btn-ghost" href="#modules">Explore Modules</a>
+          <a class="btn-ghost btn-lg" href="#modules">Explore 8 Modules</a>
         </div>
-        <div class="meta">Freeware · Encrypted SQLCipher AES-256 Vault · Zero Ads</div>
+
+        <div class="hero-meta mono">
+          <span>Windows 10 / 11 (x64)</span>
+          <span>·</span>
+          <span>SQLCipher AES-256</span>
+          <span>·</span>
+          <span>Ask-First Consent</span>
+          <span>·</span>
+          <span>Freeware</span>
+        </div>
       </section>
 
-      <section id="modules" class="grid">
-        <div class="card">
+      <!-- Interactive App Preview matching the real Clarix Desktop UI -->
+      <section id="preview" class="container app-showcase" aria-label="Interactive Clarix UI Preview">
+        <div class="app-window">
+          <div class="win-titlebar">
+            <div class="win-title-left">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                <path d="M17.2 6.8A7.2 7.2 0 1 0 17.2 17.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M12.2 12L17.6 6.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+                <circle cx="12" cy="12" r="2.1" fill="currentColor" />
+              </svg>
+              <span>Clarix</span>
+              <span style="color: var(--muted); font-weight: 400;">— Interactive Preview (click modules on the left)</span>
+            </div>
+            <div class="win-controls mono">
+              <span>—</span>
+              <span>□</span>
+              <span>✕</span>
+            </div>
+          </div>
+
+          <div class="win-body">
+            <aside class="win-sidebar">
+              <div>
+                <div class="sb-brand">
+                  <div class="sb-brand-l">
+                    <div class="logo-box" style="width: 24px; height: 24px; border-radius: 6px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                        <path d="M17.2 6.8A7.2 7.2 0 1 0 17.2 17.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                        <path d="M12.2 12L17.6 6.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+                        <circle cx="12" cy="12" r="2.1" fill="currentColor" />
+                      </svg>
+                    </div>
+                    <span>Clarix</span>
+                    <span class="ver-pill mono">v0.5</span>
+                  </div>
+                </div>
+
+                <div class="sb-section">Modules</div>
+                <div class="sb-nav" role="tablist">
+                  <button class="sb-item active" type="button" data-tab="monitor">
+                    <span class="sb-item-l">System Monitor</span>
+                  </button>
+                  <button class="sb-item" type="button" data-tab="security">
+                    <span class="sb-item-l">Security Guard</span>
+                  </button>
+                  <button class="sb-item" type="button" data-tab="tasks">
+                    <span class="sb-item-l">Task Controller</span>
+                    <span class="sb-badge mono">11 idle</span>
+                  </button>
+                  <button class="sb-item" type="button" data-tab="analytics">
+                    <span class="sb-item-l">Analytics</span>
+                  </button>
+                  <button class="sb-item" type="button" data-tab="storage">
+                    <span class="sb-item-l">Storage &amp; Specs</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sb-footer">
+                <span class="sb-guard"><i></i> Guard Active</span>
+                <span>Local Only</span>
+              </div>
+            </aside>
+
+            <div class="win-main">
+              <div class="win-topbar">
+                <div class="win-topbar-l">
+                  <strong id="previewTitle">System Monitor</strong>
+                  <span class="win-topbar-meta mono">SQLCipher AES-256 · Admin/Service · Protected</span>
+                </div>
+                <div class="win-topbar-r">
+                  <span class="chip chip-emerald">🔒 Ask First</span>
+                  <span class="chip">⚙ Settings</span>
+                  <span class="chip">↻ Sync</span>
+                </div>
+              </div>
+
+              <div class="win-content">
+                <!-- TAB 1: System Monitor -->
+                <div class="preview-pane active" id="pane-monitor">
+                  <div class="kpi-row">
+                    <div class="kpi-card">
+                      <div class="kpi-head"><span>CPU Load</span><span class="mono">332 procs</span></div>
+                      <div class="kpi-val tabular">4.1%</div>
+                      <div class="kpi-sub">Smooth · Low overhead</div>
+                    </div>
+                    <div class="kpi-card">
+                      <div class="kpi-head"><span>Physical Memory</span><span class="mono">10.3 / 11.8 GB</span></div>
+                      <div class="kpi-val tabular amber">86.9%</div>
+                      <div class="kpi-sub">3.1 GB idle reclaimable</div>
+                    </div>
+                    <div class="kpi-card">
+                      <div class="kpi-head"><span>Internet &amp; Screen</span><span class="emerald">Wi-Fi: Hotspot</span></div>
+                      <div class="kpi-val tabular" style="font-size: 18px; margin-top: 4px;">
+                        <span class="emerald">↓ 3.1 KB/s</span> · <span style="color:#38bdf8;">↑ 12.7 KB/s</span>
+                      </div>
+                      <div class="kpi-sub mono">4.5 GB · 19h 44m screen</div>
+                    </div>
+                  </div>
+
+                  <div class="status-row">
+                    <div class="mini-stat">
+                      <div><span>Security</span><strong class="mono">100/100 · Good</strong></div>
+                      <div class="s-dot" style="background: var(--accent);"></div>
+                    </div>
+                    <div class="mini-stat">
+                      <div><span>Idle Reclaimable</span><strong class="mono">11 idle · 3102 MB</strong></div>
+                      <div class="s-dot" style="background: var(--amber);"></div>
+                    </div>
+                    <div class="mini-stat">
+                      <div><span>USB &amp; Devices</span><strong class="mono">All Clean · Eject Ready</strong></div>
+                      <div class="s-dot" style="background: var(--accent);"></div>
+                    </div>
+                    <div class="mini-stat">
+                      <div><span>Storage Health</span><strong class="mono">All Drives OK</strong></div>
+                      <div class="s-dot" style="background: var(--accent);"></div>
+                    </div>
+                  </div>
+
+                  <div class="panel-grid">
+                    <div class="panel">
+                      <div class="panel-head">Top Memory Consumers <span>Task Controller →</span></div>
+                      <div class="proc-row">
+                        <div class="proc-name">Google Chrome <span class="mono" style="color:var(--muted)">(61 procs)</span> <span class="proc-tag mono">idle 45m</span></div>
+                        <div class="proc-right mono"><span>5581 MB</span><span class="mini-btn">Throttle</span><span class="mini-btn mini-btn-danger">Close</span></div>
+                      </div>
+                      <div class="proc-row">
+                        <div class="proc-name">Brave Browser <span class="mono" style="color:var(--muted)">(16 procs)</span> <span class="proc-tag mono">idle 45m</span></div>
+                        <div class="proc-right mono"><span>629 MB</span><span class="mini-btn">Throttle</span><span class="mini-btn mini-btn-danger">Close</span></div>
+                      </div>
+                      <div class="proc-row">
+                        <div class="proc-name">Host Process for Windows Services</div>
+                        <div class="proc-right mono"><span>752 MB</span><span style="color:var(--muted)">Protected</span></div>
+                      </div>
+                    </div>
+
+                    <div class="panel">
+                      <div class="panel-head">Drives &amp; Top Internet <span>Storage →</span></div>
+                      <div class="proc-row">
+                        <div class="proc-name">Lexar SSD NM610PRO 500GB</div>
+                        <div class="proc-right mono emerald">63%</div>
+                      </div>
+                      <div class="proc-row">
+                        <div class="proc-name">WDC WD10JPVX-60JC3T0 1TB</div>
+                        <div class="proc-right mono emerald">100%</div>
+                      </div>
+                      <div class="proc-row">
+                        <div class="proc-name">BrightData Service <span class="proc-tag mono">Blocked</span></div>
+                        <div class="proc-right mono">316.1 MB</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 2: Security Guard -->
+                <div class="preview-pane" id="pane-security">
+                  <div class="kpi-row">
+                    <div class="kpi-card">
+                      <div class="kpi-head"><span>Security Score</span><span class="emerald">Protected</span></div>
+                      <div class="kpi-val tabular emerald">100 / 100</div>
+                      <div class="kpi-sub">Defender, Firewall, UAC, SmartScreen active</div>
+                    </div>
+                    <div class="kpi-card">
+                      <div class="kpi-head"><span>Startup &amp; Services</span><span class="mono">Verified</span></div>
+                      <div class="kpi-val tabular">0 Threats</div>
+                      <div class="kpi-sub">All startup entries publisher-checked</div>
+                    </div>
+                    <div class="kpi-card">
+                      <div class="kpi-head"><span>Rule Integrity</span><span class="mono">HMAC-SHA256</span></div>
+                      <div class="kpi-val tabular" style="font-size: 20px; margin-top: 4px;">Signed Vault</div>
+                      <div class="kpi-sub">User consent required for every action</div>
+                    </div>
+                  </div>
+                  <div class="panel">
+                    <div class="panel-head">Active System Shields &amp; Background Service Control <span>Real-Time</span></div>
+                    <div class="proc-row">
+                      <div class="proc-name">Windows Defender · Real-Time Protection</div>
+                      <div class="proc-right emerald mono">Active · Up to date</div>
+                    </div>
+                    <div class="proc-row">
+                      <div class="proc-name">BrightData Proxy Service <span class="proc-tag mono">User Blocked</span></div>
+                      <div class="proc-right mono"><span>Stopped &amp; Disabled</span><span class="mini-btn">Restore</span></div>
+                    </div>
+                    <div class="proc-row">
+                      <div class="proc-name">Suspicious Unsigned Startup Scan</div>
+                      <div class="proc-right emerald mono">Clean · 0 unsigned risks</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 3: Task Controller -->
+                <div class="preview-pane" id="pane-tasks">
+                  <div class="panel">
+                    <div class="panel-head">Smart Task Controller · Grouped by App <span>Protected OS processes locked</span></div>
+                    <div class="proc-row">
+                      <div class="proc-name">Google Chrome (61 procs) <span class="proc-tag mono">Idle 45m</span></div>
+                      <div class="proc-right mono"><span>5,581 MB RAM</span><span class="mini-btn">Trim RAM</span><span class="mini-btn">Eco Throttle</span></div>
+                    </div>
+                    <div class="proc-row">
+                      <div class="proc-name">Brave Browser (16 procs) <span class="proc-tag mono">Idle 45m</span></div>
+                      <div class="proc-right mono"><span>629 MB RAM</span><span class="mini-btn">Trim RAM</span><span class="mini-btn">Eco Throttle</span></div>
+                    </div>
+                    <div class="proc-row">
+                      <div class="proc-name">ffmpeg.exe (14340) <span class="proc-tag mono">Idle 60m</span></div>
+                      <div class="proc-right mono"><span>3,654 MB RAM</span><span class="mini-btn">Throttle</span><span class="mini-btn mini-btn-danger">Close</span></div>
+                    </div>
+                    <div class="proc-row">
+                      <div class="proc-name">MsMpEng.exe · System Critical</div>
+                      <div class="proc-right mono"><span>337 MB RAM</span><span style="color:var(--muted)">Protected (Locked)</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 4: Analytics -->
+                <div class="preview-pane" id="pane-analytics">
+                  <div class="kpi-row">
+                    <div class="kpi-card">
+                      <div class="kpi-head"><span>Real Internet Data</span><span class="mono">This Month</span></div>
+                      <div class="kpi-val tabular">3.8 GB</div>
+                      <div class="kpi-sub mono"><span class="emerald">↓ 1.7 GB</span> · <span style="color:#38bdf8;">↑ 2.1 GB</span> (LAN excluded)</div>
+                    </div>
+                    <div class="kpi-card">
+                      <div class="kpi-head"><span>Active Screen Time</span><span class="mono">Away: 8h 11m</span></div>
+                      <div class="kpi-val tabular">15h 53m</div>
+                      <div class="kpi-sub">Browser 7h 32m · Media 1h 20m</div>
+                    </div>
+                    <div class="kpi-card">
+                      <div class="kpi-head"><span>Active Connection</span><span class="emerald">Hotspot</span></div>
+                      <div class="kpi-val tabular" style="font-size: 18px; margin-top: 4px;">Wi-Fi: AndroidAPE415</div>
+                      <div class="kpi-sub">Metered / Data-cap alert ready</div>
+                    </div>
+                  </div>
+                  <div class="panel">
+                    <div class="panel-head">Internet Data by App <span>Live ETW + Network Interface Tracking</span></div>
+                    <div class="proc-row">
+                      <div class="proc-name">Google Chrome · Browser</div>
+                      <div class="proc-right mono">2.2 GB (↓ 1.6 GB · ↑ 586.1 MB)</div>
+                    </div>
+                    <div class="proc-row">
+                      <div class="proc-name">BrightData Service <span class="proc-tag mono">Upload Alert</span></div>
+                      <div class="proc-right mono">316.1 MB (↓ 8.7 MB · ↑ 307.3 MB)</div>
+                    </div>
+                    <div class="proc-row">
+                      <div class="proc-name">Brave Browser · Browser</div>
+                      <div class="proc-right mono">85.0 MB (↓ 79.9 MB · ↑ 5.1 MB)</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 5: Storage & Specs -->
+                <div class="preview-pane" id="pane-storage">
+                  <div class="panel-grid">
+                    <div class="panel">
+                      <div class="panel-head">Storage Sentinel · SMART Health <span>Thresholds: &lt;50% Amber · &lt;30% Red</span></div>
+                      <div class="proc-row">
+                        <div class="proc-name">Lexar SSD NM610PRO 500GB · NVMe</div>
+                        <div class="proc-right mono emerald">63% Wear Health · 39°C</div>
+                      </div>
+                      <div class="proc-row">
+                        <div class="proc-name">WDC WD10JPVX-60JC3T0 · 1TB HDD</div>
+                        <div class="proc-right mono emerald">100% Health · 34°C</div>
+                      </div>
+                      <div class="proc-row">
+                        <div class="proc-name">USB Flash Drive (E:) · Removable</div>
+                        <div class="proc-right mono"><span class="mini-btn">Safe Eject</span></div>
+                      </div>
+                    </div>
+                    <div class="panel">
+                      <div class="panel-head">PC Specs · Hardware Audit <span>1-Click Copy</span></div>
+                      <div class="proc-row">
+                        <div class="proc-name">CPU</div>
+                        <div class="proc-right mono">Intel Core i5-10210U (4C/8T)</div>
+                      </div>
+                      <div class="proc-row">
+                        <div class="proc-name">Memory</div>
+                        <div class="proc-right mono">12 GB DDR4 @ 2667 MHz (2/2)</div>
+                      </div>
+                      <div class="proc-row">
+                        <div class="proc-name">Battery Health</div>
+                        <div class="proc-right mono emerald">93% Remaining</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 8 Modules Grid -->
+    <section id="modules" class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">8 Integrated Modules</div>
+        <h2>Everything you need to keep Windows fast, clean, and transparent.</h2>
+        <p>Built as a single lightweight background service + native desktop UI — zero bloatware, zero ads.</p>
+      </div>
+
+      <div class="modules-grid">
+        <div class="mod-card">
+          <div class="mod-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+          </div>
+          <h3>System Monitor</h3>
+          <p>Live CPU load, physical RAM pressure, network speed, and one-glance health dots for security, drives, and USB devices.</p>
+        </div>
+
+        <div class="mod-card">
+          <div class="mod-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+          </div>
           <h3>Security Guard</h3>
-          <p>Live outbound connection monitor with reverse-DNS host lookup, Trust/Block firewall controls, StartupApproved control, and Ask-First protection.</p>
+          <p>Real 0–100 security scoring across Defender, Firewall, UAC, SmartScreen, unsigned startups, and background service blocking.</p>
         </div>
-        <div class="card">
-          <h3>Task &amp; Service Controller</h3>
-          <p>Detects idle background apps and hidden proxy/bandwidth-sharer services (like BrightData or UrbanVPN) with Pause, On-Demand, and Disable.</p>
-        </div>
-        <div class="card">
-          <h3>Internet &amp; Screen Analytics</h3>
-          <p>Real ETW per-app download/upload tracking (local LAN excluded), monthly data cap alerts, and smart active vs away screen time.</p>
-        </div>
-        <div class="card">
-          <h3>Storage Sentinel</h3>
-          <p>Direct NVMe &amp; ATA SMART health %, temperature, TBW written, estimated remaining SSD life, and dirty-bit checks.</p>
-        </div>
-        <div class="card">
-          <h3>USB &amp; Devices Guard</h3>
-          <p>Prevents Windows USB Selective Suspend from freezing external keyboards/mice, plus Safe Eject for plugged-in USB flash drives.</p>
-        </div>
-        <div class="card">
-          <h3>System Hygiene</h3>
-          <p>Safely cleans temp files, browser caches, orphaned app leftovers, game saves, and exact SHA-256 duplicate downloads.</p>
-        </div>
-        <div class="card">
-          <h3>PC Specs &amp; Battery</h3>
-          <p>Full CPU, RAM slot breakdown, GPU, BIOS, TPM 2.0, Secure Boot, Storage partitions, and laptop Battery Wear Health with 1-click Copy.</p>
-        </div>
-        <div class="card">
-          <h3>Offline Crash Vault</h3>
-          <p>Every unexpected error stays 100% on your machine in an offline crash log you can inspect or copy anytime.</p>
-        </div>
-      </section>
 
-      <section class="trust">
-        <div class="trust-item">
-          <strong>Zero Cloud Telemetry</strong>
-          <span>Your apps, browsing, and hardware metrics never leave your PC.</span>
+        <div class="mod-card">
+          <div class="mod-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
+          </div>
+          <h3>Smart Task Controller</h3>
+          <p>Groups multi-process apps, flags idle RAM hogs, and lets you safely trim, throttle, or close apps while locking OS-critical processes.</p>
         </div>
-        <div class="trust-item">
-          <strong>Ask-First Policy</strong>
-          <span>Clarix never kills, blocks, or deletes files without your explicit consent.</span>
+
+        <div class="mod-card">
+          <div class="mod-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14" /><path d="m8 6 4-4 4 4" /><rect x="6" y="16" width="12" height="6" rx="2" /></svg>
+          </div>
+          <h3>USB &amp; Device Guard</h3>
+          <p>Detects hardware driver errors, monitors connected peripherals, and provides safe one-click USB drive ejection.</p>
         </div>
-        <div class="trust-item">
-          <strong>Lightweight Architecture</strong>
-          <span>Built on .NET 8 + WebView2 with ~100 MB service footprint and instant startup.</span>
+
+        <div class="mod-card">
+          <div class="mod-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" /></svg>
+          </div>
+          <h3>Storage Sentinel</h3>
+          <p>Reads real NVMe, SSD, and HDD SMART wear levels and temperatures with clear green, amber (&lt;50%), and red (&lt;30%) health alerts.</p>
         </div>
-      </section>
-    </main>
+
+        <div class="mod-card">
+          <div class="mod-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /></svg>
+          </div>
+          <h3>Safe Hygiene</h3>
+          <p>Cleans genuine Windows temp caches, shader leftovers, and crash dumps without touching active app data or breaking installed software.</p>
+        </div>
+
+        <div class="mod-card">
+          <div class="mod-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
+          </div>
+          <h3>Internet &amp; Screen Analytics</h3>
+          <p>Separates real internet download/upload from local LAN traffic per app, detects Wi-Fi/Hotspot caps, and tracks active vs. away screen time.</p>
+        </div>
+
+        <div class="mod-card">
+          <div class="mod-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /></svg>
+          </div>
+          <h3>PC Specs &amp; Battery</h3>
+          <p>Complete CPU, RAM slot layout, GPU, BIOS, TPM 2.0, Secure Boot, and battery wear health with instant one-click copy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Privacy Architecture -->
+    <section id="security" class="container">
+      <div class="vault-box">
+        <div class="vault-left">
+          <div class="sec-kicker">Architecture</div>
+          <h2>Your machine’s data never leaves your machine.</h2>
+          <p>
+            Unlike cloud-connected optimizers, Clarix runs 100% offline with a minimal footprint
+            engineered to protect SSD longevity and never act behind your back.
+          </p>
+          <a class="btn-ghost" href="https://github.com/kaali-k/clarix/releases/latest">View Latest Release →</a>
+        </div>
+
+        <div class="vault-grid">
+          <div class="vault-item">
+            <strong>SQLCipher AES-256 Vault</strong>
+            <span>All analytics, screen-time logs, and crash diagnostics are encrypted locally on disk.</span>
+          </div>
+          <div class="vault-item">
+            <strong>Ask-First Consent</strong>
+            <span>Clarix never kills processes, stops services, or cleans files without your explicit approval.</span>
+          </div>
+          <div class="vault-item">
+            <strong>HMAC-Signed Policies</strong>
+            <span>Automation rules are cryptographically signed and tamper-checked before execution.</span>
+          </div>
+          <div class="vault-item">
+            <strong>SSD-Friendly &amp; Lightweight</strong>
+            <span>Smart sampling intervals, zero unnecessary disk writes, and instant tray-ready startup.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download CTA -->
+    <section id="download" class="container">
+      <div class="cta-banner">
+        <h2>Take back clarity and control on Windows.</h2>
+        <p>
+          Download the latest Clarix release for Windows 10 &amp; Windows 11 (64-bit).
+          No account required, no subscriptions, no telemetry.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary btn-lg" href="https://github.com/kaali-k/clarix/releases/latest">
+            Download Clarix v0.5 (Windows x64)
+          </a>
+        </div>
+      </div>
+    </section>
 
     <footer class="container">
-      <span>Clarix — Built for Windows 10 &amp; 11</span>
-      <span>100% Local-First · Closed-Source Freeware</span>
+      <div class="footer-l">
+        <div class="logo-box" style="width: 22px; height: 22px; border-radius: 6px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+            <path d="M17.2 6.8A7.2 7.2 0 1 0 17.2 17.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M12.2 12L17.6 6.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="2.1" fill="currentColor" />
+          </svg>
+        </div>
+        <span>© 2026 Clarix · Closed-Source Freeware</span>
+      </div>
+      <div class="footer-r">
+        <span>Local-First · Zero Telemetry</span>
+        <a href="https://github.com/kaali-k/clarix/releases">Releases</a>
+        <a href="https://github.com/kaali-k/clarix">GitHub</a>
+      </div>
     </footer>
+
+    <script>
+      // Theme toggle (matches Clarix Light/Dark)
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+      const icon = document.getElementById("themeIcon");
+      const label = document.getElementById("themeLabel");
+
+      function syncThemeUi() {
+        const isDark = root.classList.contains("dark");
+        icon.textContent = isDark ? "☀" : "☾";
+        label.textContent = isDark ? "Light" : "Dark";
+      }
+      btn.addEventListener("click", () => {
+        root.classList.toggle("dark");
+        syncThemeUi();
+      });
+      syncThemeUi();
+
+      // Interactive App Showcase tabs
+      const tabTitles = {
+        monitor: "System Monitor",
+        security: "Security Guard",
+        tasks: "Task Controller",
+        analytics: "Analytics",
+        storage: "Storage & Specs",
+      };
+      const titleEl = document.getElementById("previewTitle");
+      document.querySelectorAll(".sb-item[data-tab]").forEach((tabBtn) => {
+        tabBtn.addEventListener("click", () => {
+          const id = tabBtn.getAttribute("data-tab");
+          document.querySelectorAll(".sb-item").forEach((b) => b.classList.remove("active"));
+          tabBtn.classList.add("active");
+          document.querySelectorAll(".preview-pane").forEach((p) => p.classList.remove("active"));
+          const target = document.getElementById("pane-" + id);
+          if (target) target.classList.add("active");
+          if (titleEl && tabTitles[id]) titleEl.textContent = tabTitles[id];
+        });
+      });
+    </script>
   </body>
 </html>
