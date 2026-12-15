@@ -738,20 +738,54 @@
         color: var(--muted);
       }
 
+      .compare-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
       @media (max-width: 960px) {
         .modules-grid { grid-template-columns: repeat(2, 1fr); }
         .split-row, .split-row.reverse { grid-template-columns: 1fr; gap: 28px; }
         .split-row.reverse .split-copy, .split-row.reverse .split-visual { order: initial; }
         .win-body { grid-template-columns: 1fr; }
-        .win-sidebar { display: none; }
+        .win-sidebar {
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+          padding: 10px 12px;
+        }
+        .sb-brand, .sb-section, .sb-footer { display: none; }
+        .sb-nav {
+          flex-direction: row;
+          overflow-x: auto;
+          gap: 6px;
+          padding-bottom: 2px;
+          -webkit-overflow-scrolling: touch;
+        }
+        .sb-item {
+          width: auto;
+          white-space: nowrap;
+          flex-shrink: 0;
+          gap: 6px;
+          padding: 6px 11px;
+          border: 1px solid var(--border);
+        }
         .panel-grid { grid-template-columns: 1fr; }
         .footer-grid { grid-template-columns: 1fr 1fr; }
       }
       @media (max-width: 640px) {
+        .container { padding: 0 16px; }
         .nav-links { display: none; }
         .modules-grid, .kpi-row, .status-row, .footer-grid { grid-template-columns: 1fr; }
-        .hero { padding-top: 44px; }
+        .hero { padding-top: 40px; }
+        .win-topbar { height: auto; flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+        .win-topbar-r { flex-wrap: wrap; }
+        .proc-row, .vc-row { flex-wrap: wrap; align-items: flex-start; gap: 6px; }
+        .proc-right { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+        .compare-head { padding: 20px; }
         .compare-table th, .compare-table td { padding: 12px 14px; font-size: 12.5px; }
+        .cta-banner { padding: 36px 20px; }
+      }
+      @media (max-width: 420px) {
+        .ver-pill { display: none; }
+        .btn-ghost, .btn-primary { padding: 0 10px; font-size: 12px; }
+        .btn-lg { width: 100%; justify-content: center; }
       }
     </style>
   </head>
@@ -1186,6 +1220,7 @@
           </div>
           <span class="vc-badge vc-badge-green mono">Nothing Leaves Your PC</span>
         </div>
+        <div class="compare-table-scroll">
         <table class="compare-table">
           <thead>
             <tr>
@@ -1217,6 +1252,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
     </section>
 
@@ -1287,19 +1323,19 @@
           </div>
 
           <div class="footer-col">
-            <h4>Download</h4>
+            <h4>Zentix Team</h4>
             <ul>
-              <li><a href="https://github.com/kaali-k/clarix/releases/latest">Latest Release (v1.0)</a></li>
-              <li><a href="https://github.com/kaali-k/clarix/releases">All Releases</a></li>
-              <li><a href="https://github.com/kaali-k/clarix">GitHub Repository</a></li>
-              <li><span>Windows 10 &amp; 11 (64-bit)</span></li>
+              <li><a href="https://kaali-k.github.io/kalanasahan-portfolio/zentix.html" target="_blank" rel="noopener noreferrer">Developed by Zentix Team</a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61584803565063" target="_blank" rel="noopener noreferrer">Facebook Page</a></li>
+              <li><a href="https://play.google.com/store/apps/dev?id=8379321856662439375" target="_blank" rel="noopener noreferrer">Google Play Apps</a></li>
+              <li><a href="https://github.com/kaali-k/clarix/releases/latest">Clarix v1.0 (Windows)</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>© 2026 Clarix · Free for Windows</span>
-          <span class="mono">100% Offline · No Cloud Tracking · No Ads</span>
+          <span>© 2026 Clarix · Developed by <a href="https://kaali-k.github.io/kalanasahan-portfolio/zentix.html" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:3px;">Zentix Team</a></span>
+          <span class="mono">100% Offline · Free for Windows · No Ads</span>
         </div>
       </div>
     </footer>
