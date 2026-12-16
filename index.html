@@ -881,6 +881,9 @@
         color: var(--muted);
       }
 
+      .vc-badge { white-space: nowrap; flex-shrink: 0; }
+      .vc-row > div { min-width: 0; }
+
       .compare-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
       @media (max-width: 960px) {
@@ -897,16 +900,19 @@
         .sb-nav {
           flex-direction: row;
           overflow-x: auto;
+          scrollbar-width: none;
           gap: 6px;
           padding-bottom: 2px;
           -webkit-overflow-scrolling: touch;
         }
+        .sb-nav::-webkit-scrollbar { display: none; }
         .sb-item {
           width: auto;
           white-space: nowrap;
           flex-shrink: 0;
           gap: 6px;
-          padding: 6px 11px;
+          padding: 6px 10px;
+          font-size: 12px;
           border: 1px solid var(--border);
         }
         .panel-grid { grid-template-columns: 1fr; }
@@ -915,18 +921,37 @@
       @media (max-width: 640px) {
         .container { padding: 0 16px; }
         .nav-links { display: none; }
-        .modules-grid, .kpi-row, .status-row, .footer-grid { grid-template-columns: 1fr; }
-        .hero { padding-top: 40px; }
+        .modules-grid, .footer-grid { grid-template-columns: 1fr; }
+        .kpi-row { grid-template-columns: 1fr; gap: 8px; }
+        .status-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .kpi-card { padding: 11px 12px; }
+        .kpi-val { font-size: 20px; }
+        .hero { padding-top: 38px; }
+        .hero-meta { gap: 6px 10px; }
+        .hero-meta .sep { display: none; }
+        .hero-meta span:not(.sep) {
+          padding: 3px 8px;
+          border-radius: 6px;
+          border: 1px solid var(--border);
+          background: var(--surface);
+        }
+        .win-hint-desktop { display: none; }
         .win-topbar { height: auto; flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+        .win-topbar-l { flex-wrap: wrap; gap: 6px; }
         .win-topbar-r { flex-wrap: wrap; }
-        .proc-row, .vc-row { flex-wrap: wrap; align-items: flex-start; gap: 6px; }
+        .win-content { padding: 12px; }
+        .proc-row { flex-wrap: wrap; align-items: flex-start; gap: 6px; }
         .proc-right { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+        .vc-head { flex-wrap: wrap; gap: 8px; }
+        .vc-row { align-items: center; gap: 10px; }
+        .visual-card { padding: 15px; }
         .compare-head { padding: 20px; }
         .compare-table th, .compare-table td { padding: 12px 14px; font-size: 12.5px; }
         .cta-banner { padding: 36px 20px; }
       }
       @media (max-width: 420px) {
         .ver-pill { display: none; }
+        .status-row { grid-template-columns: 1fr; }
         .btn-ghost, .btn-primary { padding: 0 10px; font-size: 12px; }
         .btn-lg { width: 100%; justify-content: center; }
       }
@@ -1001,11 +1026,11 @@
 
         <div class="hero-meta mono">
           <span>Windows 10 &amp; 11</span>
-          <span>·</span>
+          <span class="sep">·</span>
           <span>Local-First &amp; Encrypted</span>
-          <span>·</span>
+          <span class="sep">·</span>
           <span>Always Asks First</span>
-          <span>·</span>
+          <span class="sep">·</span>
           <span>Free for Windows</span>
         </div>
       </section>
@@ -1021,7 +1046,7 @@
                 <circle cx="12" cy="12" r="2.1" fill="currentColor" />
               </svg>
               <span>Clarix</span>
-              <span style="color: var(--muted); font-weight: 400;">— Click modules on the left to inspect the live interface</span>
+              <span class="win-hint-desktop" style="color: var(--muted); font-weight: 400;">— Click modules on the left to inspect the live interface</span>
             </div>
             <div class="win-controls mono"><span>—</span><span>□</span><span>✕</span></div>
           </div>
