@@ -3,11 +3,110 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clarix — Local-First Windows Security, Privacy &amp; System Guard</title>
+    <title>Clarix — Free Windows Security Guard, Data Usage Monitor &amp; PC Utility</title>
     <meta
       name="description"
-      content="Clarix is a lightweight, 100% local-first Windows 10/11 security guard: real-time protection score, silent background service blocker, smart RAM controller, SMART SSD sentinel, and encrypted analytics."
+      content="Clarix by Zentix Team is a free, lightweight Windows 10/11 security guard and system utility: monitor real internet data usage per app, block background proxy services, reclaim idle RAM, check SSD health, and track screen time privately."
     />
+    <meta
+      name="keywords"
+      content="Clarix, Zentix Team, Windows security guard, Windows 10 data usage monitor, Windows 11 internet monitor per app, block background data draining apps, free RAM cleaner Windows, SSD health monitor SMART, screen time tracker Windows, lightweight PC optimizer without bloatware"
+    />
+    <meta name="author" content="Zentix Team" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://kaali-k.github.io/clarix/" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kaali-k.github.io/clarix/" />
+    <meta property="og:site_name" content="Clarix by Zentix Team" />
+    <meta property="og:title" content="Clarix — Free Windows Security Guard, Data Monitor &amp; System Utility" />
+    <meta
+      property="og:description"
+      content="See everything running on your Windows 10/11 PC. Track real internet usage per app, block silent background services, check SSD health, and reclaim idle RAM — local-first and ad-free."
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Clarix — Free Windows Security Guard &amp; Data Monitor" />
+    <meta
+      name="twitter:description"
+      content="Lightweight Windows 10/11 system guard by Zentix Team: per-app internet monitor, background service blocker, SSD health, and private screen time."
+    />
+
+    <!-- Structured Data for Google Search (SoftwareApplication + FAQPage) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Clarix",
+            "applicationCategory": "SecurityApplication, UtilitiesApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "softwareVersion": "1.0.0",
+            "url": "https://kaali-k.github.io/clarix/",
+            "downloadUrl": "https://github.com/kaali-k/clarix/releases/latest",
+            "author": {
+              "@type": "Organization",
+              "name": "Zentix Team",
+              "url": "https://kaali-k.github.io/kalanasahan-portfolio/zentix.html"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "description": "Free, local-first Windows 10/11 security guard, per-app internet data monitor, background service blocker, smart RAM controller, SMART SSD health monitor, and screen time tracker."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does Clarix track internet data usage per app on Windows 10 and 11?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Clarix separates real external internet download and upload traffic from local Wi-Fi/LAN transfers, identifies metered or mobile hotspot connections, and warns you before hitting your monthly data cap."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Clarix send my personal files or usage history online?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. All your internet logs, screen time, and security audits stay encrypted locally on your PC. Internet access is only used for read-only update checks and an optional anonymous install counter that you can turn off anytime in Settings."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I stop background services from draining Wi-Fi or hotspot data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Clarix Security Guard highlights silent background proxy and updater services using bandwidth while idle and lets you stop, set to manual, or permanently disable them—with a 1-click Restore All log in Settings."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Clarix safe for my SSD and installed Windows apps?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Clarix avoids heavy background disk writes, locks critical Windows processes against accidental termination, and always asks your permission before cleaning temp files or stopping services."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Clarix completely free, and who developed it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, Clarix is 100% freeware for Windows 10 and Windows 11 (64-bit) with zero ads or paywalls, developed by Zentix Team."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -668,6 +767,49 @@
       .compare-table th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--bg); }
       .compare-table td:first-child { font-weight: 600; }
 
+      /* FAQ Accordion */
+      .faq-list {
+        max-width: 820px;
+        margin: 0 auto 80px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .faq-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0 20px;
+        transition: border-color 0.15s;
+      }
+      .faq-item[open] { border-color: var(--border-strong); }
+      .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 18px 0;
+        font-size: 14.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after {
+        content: "+";
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+      .faq-item[open] summary::after { content: "−"; color: var(--accent); }
+      .faq-item p {
+        padding-bottom: 18px;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
       /* Download CTA Banner */
       .cta-banner {
         position: relative;
@@ -807,7 +949,8 @@
           <a href="#preview">Live UI</a>
           <a href="#deep-dive">How It Works</a>
           <a href="#modules">Modules</a>
-          <a href="#compare">Security</a>
+          <a href="#compare">Privacy</a>
+          <a href="#faq">FAQ</a>
         </nav>
 
         <div class="nav-actions">
@@ -838,9 +981,9 @@
         <h1 class="hero-grad">Total visibility &amp; control over your Windows PC.</h1>
 
         <p class="hero-sub">
-          Stop guessing what runs in the background. Clarix monitors real internet traffic,
+          Stop guessing what runs in the background. Clarix monitors real internet traffic per app,
           blocks silent data-draining services, reclaims idle RAM safely, and protects your SSD —
-          all inside an encrypted local vault with zero cloud telemetry.
+          with all personal data encrypted locally on your PC.
         </p>
 
         <div class="cta-row">
@@ -858,7 +1001,7 @@
         <div class="hero-meta mono">
           <span>Windows 10 &amp; 11</span>
           <span>·</span>
-          <span>100% Offline &amp; Encrypted</span>
+          <span>Local-First &amp; Encrypted</span>
           <span>·</span>
           <span>Always Asks First</span>
           <span>·</span>
@@ -1216,7 +1359,7 @@
             <h2>Built for Privacy &amp; Peace of Mind</h2>
             <p>Why Clarix feels completely different from typical Windows "cleaner" apps.</p>
           </div>
-          <span class="vc-badge vc-badge-green mono">Nothing Leaves Your PC</span>
+          <span class="vc-badge vc-badge-green mono">Personal Data Stays on Your PC</span>
         </div>
         <div class="compare-table-scroll">
         <table class="compare-table">
@@ -1230,8 +1373,8 @@
           <tbody>
             <tr>
               <td>Your Data &amp; Privacy</td>
-              <td class="emerald">100% Offline &amp; Encrypted on Your PC</td>
-              <td style="color:var(--muted)">Sends usage data to cloud servers</td>
+              <td class="emerald">Encrypted Locally · Personal Data Never Uploaded</td>
+              <td style="color:var(--muted)">Uploads usage logs &amp; profiles to cloud servers</td>
             </tr>
             <tr>
               <td>Control &amp; Safety</td>
@@ -1254,13 +1397,64 @@
       </div>
     </section>
 
+    <!-- FAQ Section (for users & Search Engines) -->
+    <section id="faq" class="container section-block" style="padding-top: 12px;">
+      <div class="sec-head">
+        <div class="sec-kicker">Questions &amp; Answers</div>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you should know about privacy, network usage, and safety in Clarix.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How does Clarix track internet data usage per app on Windows 10 and 11?</summary>
+          <p>
+            Clarix separates real external internet download and upload traffic from local Wi-Fi or LAN file transfers,
+            automatically identifies Wi-Fi vs. mobile hotspot connections, and lets you set a monthly GB cap warning.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Does Clarix send my personal files or usage history online?</summary>
+          <p>
+            No. Your internet logs, screen time, security audits, and crash diagnostics stay encrypted locally on your PC.
+            Internet access is only used for read-only update checks and an optional anonymous install counter (which you can turn off anytime in Settings).
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I stop background services from draining my Wi-Fi or hotspot data?</summary>
+          <p>
+            Clarix Security Guard highlights silent background proxy and updater services using bandwidth while idle and lets you stop,
+            set to manual, or disable them—plus a 1-Click Restore All log in Settings if you ever want to undo changes.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is Clarix safe for my SSD and installed Windows software?</summary>
+          <p>
+            Yes. Clarix uses gentle background sampling to avoid unnecessary SSD wear, locks critical Windows system processes
+            so they cannot be closed by mistake, and always asks your permission before cleaning files or stopping services.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is Clarix completely free, and who developed it?</summary>
+          <p>
+            Yes. Clarix is 100% free for Windows 10 and Windows 11 (64-bit) with zero ads, paywalls, or bundled bloatware,
+            developed by Zentix Team.
+          </p>
+        </details>
+      </div>
+    </section>
+
     <!-- Download CTA -->
     <section id="download" class="container">
       <div class="cta-banner">
         <h2>Ready for a faster, cleaner, transparent Windows PC?</h2>
         <p>
-          Download Clarix for Windows 10 &amp; Windows 11 (x64).
-          No account, no subscription, and no data ever leaves your device.
+          Download Clarix for Windows 10 &amp; Windows 11 (64-bit).
+          No account, no subscription, and your personal data stays on your device.
         </p>
         <div class="cta-row">
           <a class="btn-primary btn-lg" href="https://github.com/kaali-k/clarix/releases/latest">
@@ -1295,7 +1489,7 @@
             </p>
             <div class="status-pill" style="margin-bottom:0;">
               <span class="dot"></span>
-              <span>Local-First · Zero Telemetry</span>
+              <span>Local-First · Private by Design</span>
             </div>
           </div>
 
@@ -1305,7 +1499,7 @@
               <li><a href="#preview">Interactive Preview</a></li>
               <li><a href="#deep-dive">How It Works</a></li>
               <li><a href="#modules">8 Core Modules</a></li>
-              <li><a href="#compare">Why Clarix</a></li>
+              <li><a href="#faq">FAQ</a></li>
             </ul>
           </div>
 
@@ -1314,7 +1508,7 @@
             <ul>
               <li><span>Encrypted on Your PC</span></li>
               <li><span>Always Asks You First</span></li>
-              <li><span>Nothing Sent Online</span></li>
+              <li><span>Personal Data Stays Local</span></li>
               <li><span>Gentle on Your SSD</span></li>
             </ul>
           </div>
@@ -1332,7 +1526,7 @@
 
         <div class="footer-bottom">
           <span>© 2026 Clarix · Developed by <a href="https://kaali-k.github.io/kalanasahan-portfolio/zentix.html" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:3px;">Zentix Team</a></span>
-          <span class="mono">100% Offline · Free for Windows · No Ads</span>
+          <span class="mono">Local-First · Free for Windows · No Ads</span>
         </div>
       </div>
     </footer>
