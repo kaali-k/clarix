@@ -5,6 +5,6 @@
   "appStatus": "active",
   "statusMessage": "",
   "releaseNotes": "Initial Clarix v1.0 release: Security Guard, Smart Task Controller, Storage Sentinel, Safe Hygiene, Internet & Screen Analytics, and PC Specs.",
-  "downloadUrl": "https://github.com/kaali-k/clarix/releases/latest",
+  "downloadUrl": "https://github.com/kaali-k/clarix/releases/download/v1.0.0/Clarix-Setup-v1.0.0.exe",
   "sha256": "00832B46A094462327A97E7A31DAFCA371B314856BFE80DCE6B3A5DD4C3F56CE"
 }
